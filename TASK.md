@@ -1,6 +1,6 @@
-# 📋 Project Task Checklist - ASCII Art Web
+# 📋 Project Task Checklist - ASCII Art Web Dockerize
 
-This document tracks the implementation progress, completed features, testing coverage, and improvements made throughout the development of the **ASCII Art Web** project.
+This document tracks the implementation progress, completed features, testing coverage, Dockerization work, and improvements made throughout the development of the **ASCII Art Web Dockerize** project.
 
 ---
 
@@ -58,49 +58,92 @@ This document tracks the implementation progress, completed features, testing co
 
 # 🟪 6. User Interface
 
-- [x] Build the interface using HTML templates.
+- [x] Build the web interface using HTML templates.
 - [x] Display generated ASCII art inside a `<pre>` element.
-- [x] Preserve submitted text after validation errors.
-- [x] Preserve the selected banner after form submission.
+- [x] Maintain submitted form values after validation errors.
 - [x] Display validation messages directly on the page.
 - [x] Provide a page reset button.
 - [x] Display custom error pages for HTTP errors.
 
 ---
 
-# 🟫 7. CSS & User Experience (Stylize)
+# 🟫 7. CSS & User Experience
 
 - [x] Create a custom responsive layout.
-- [x] Apply a consistent visual design across the application.
+- [x] Apply a consistent visual design across all pages.
 - [x] Improve usability with hover and focus effects.
-- [x] Provide clear visual feedback for user interactions.
-- [x] Ensure generated ASCII art remains readable.
+- [x] Provide immediate visual feedback during user interaction.
+- [x] Ensure generated ASCII art remains readable on all backgrounds.
 - [x] Support desktop and mobile devices using responsive media queries.
+- [x] Maintain a consistent color palette and typography.
+- [x] Keep the interface intuitive and easy to navigate.
 
 ---
 
-# ⬜ 8. Testing
+# 🐳 8. Dockerization
 
-- [x] Integration test for the application router.
-- [x] Verify HTTP route registration.
-- [x] Test static file serving.
+- [x] Add a Dockerfile to containerize the Go web application.
+- [x] Use a multi-stage Docker build.
+- [x] Build the application inside the official Go image.
+- [x] Compile a static Linux binary using `CGO_ENABLED=0` and `GOOS=linux`.
+- [x] Use a lightweight Alpine image as the final runtime image.
+- [x] Copy only the compiled binary and required runtime assets into the final image.
+- [x] Copy the `banners/`, `templates/`, and `static/` directories into the runtime image.
+- [x] Expose port `8080` for the web server.
+- [x] Define the container startup command using `CMD`.
+- [x] Add Docker image metadata using `LABEL`.
+
+---
+
+# 📦 9. Docker Image & Container Verification
+
+- [x] Build the Docker image successfully with `docker build`.
+- [x] Verify that the Docker image appears in `docker images`.
+- [x] Run the application inside a Docker container.
+- [x] Publish the container port using `-p 8080:8080`.
+- [x] Verify that the website opens correctly at `http://localhost:8080`.
+- [x] Inspect the container filesystem using an interactive shell.
+- [x] Confirm that the runtime container contains the expected binary and asset directories.
+- [x] Confirm that stopped containers can be inspected with `docker ps -a`.
+
+---
+
+# 🧹 10. Docker Cleanup & Build Context
+
+- [x] Add a `.dockerignore` file.
+- [x] Exclude unnecessary files from the Docker build context.
+- [x] Avoid copying Git metadata into the Docker image.
+- [x] Avoid copying documentation-only files into the runtime image.
+- [x] Remove stopped containers using Docker cleanup commands.
+- [x] Document Docker cleanup commands for unused objects.
+
+---
+
+# ⬜ 11. Testing
+
+- [x] Test input validation.
 - [x] Test banner file loading.
 - [x] Test banner loading failure.
 - [x] Test ASCII art generation.
-- [x] Test input validation.
 - [x] Test successful handler responses.
 - [x] Test handler error responses.
 - [x] Verify HTTP status code handling.
+- [x] Verify HTTP route registration.
+- [x] Test static file serving.
+- [x] Integration test for the application router.
 
 ---
 
-# 🛠 Bug Fixes & Improvements
+# 🛠 12. Bug Fixes & Improvements
 
 - [x] Fixed duplicate `WriteHeader()` calls.
 - [x] Fixed unwanted trailing newline generation.
 - [x] Added custom HTML error pages.
-- [x] Preserved form state after validation failures.
+- [x] Preserved user input and banner selection after validation failures.
 - [x] Added responsive CSS styling.
 - [x] Added static asset routing.
 - [x] Improved Windows compatibility by removing carriage returns from banner files.
 - [x] Added automated tests covering the application's core packages.
+- [x] Fixed Alpine runtime execution by building a static Linux binary.
+- [x] Reduced final image size using a multi-stage Docker build.
+- [x] Improved Docker build efficiency using `.dockerignore`.
