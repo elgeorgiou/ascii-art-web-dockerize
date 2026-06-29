@@ -4,14 +4,14 @@ WORKDIR /app
 
 COPY go.mod .
 
-# Αν υπάρχει αρχείο go.sum στο project σου, αποσχολίασε την επόμενη γραμμή:
+# If your project includes a go.sum file, uncomment the next line:
 # COPY go.sum .
 
 RUN go mod download
 
 COPY . .
 
-# ΔΙΟΡΘΩΣΗ: Προσθήκη CGO_ENABLED=0, GOOS=linux και αλλαγή της διαδρομής σε ./cmd/main.go
+# Build a static Linux binary for the Alpine runtime image.
 RUN CGO_ENABLED=0 GOOS=linux go build -o ascii-art-web-dockerize ./cmd/main.go
 
 FROM alpine:latest
